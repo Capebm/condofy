@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Condofy</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">CF</div>
+        <div class="brand__text">
+          <div class="brand__name">Condofy</div>
+          <div class="brand__tag">Spotify but for Condominio 2670</div>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <label class="btn" for="file-input">
+          <span class="btn__icon" aria-hidden="true">⬆</span>
+          Upload MP3s
+        </label>
+        <input id="file-input" class="sr-only" type="file" accept=".mp3,audio/mpeg" multiple />
+        <button id="export-btn" class="btn btn--ghost" type="button" title="Export library + playlists as JSON">
+          Export
+        </button>
+        <button id="import-btn" class="btn btn--ghost" type="button" title="Import library + playlists from JSON">
+          Import
+        </button>
+        <input id="import-input" class="sr-only" type="file" accept="application/json" />
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="panel__header">
+          <h2 class="panel__title">Library</h2>
+          <div class="panel__sub">
+            <input id="library-search" class="input" type="search" placeholder="Search title / artist / album…" />
+          </div>
+        </div>
+
+        <div id="library-empty" class="empty">
+          <div class="empty__title">No tracks yet</div>
+          <div class="empty__hint">Click <b>Upload MP3s</b> to add tracks. Thumbnails and tags will be extracted locally.</div>
+        </div>
+
+        <div id="library-list" class="list" role="list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__header panel__header--row">
+          <h2 class="panel__title">Playlists</h2>
+          <div class="panel__actions">
+            <button id="new-playlist-btn" class="btn btn--primary" type="button">New playlist</button>
+          </div>
+        </div>
+
+        <div class="playlist-grid">
+          <div class="playlist-grid__left">
+            <div id="playlists-empty" class="empty">
+              <div class="empty__title">No playlists yet</div>
+              <div class="empty__hint">Create a playlist, then add tracks from your library.</div>
+            </div>
+            <div id="playlists-list" class="list" role="list"></div>
+          </div>
+
+          <div class="playlist-grid__right">
+            <div class="panel__header">
+              <h3 id="playlist-title" class="panel__title panel__title--small">Select a playlist</h3>
+              <div id="playlist-meta" class="panel__sub"></div>
+            </div>
+
+            <div id="playlist-actions" class="playlist-actions hidden">
+              <button id="playlist-play-btn" class="btn btn--primary" type="button">Play</button>
+              <button id="playlist-rename-btn" class="btn btn--ghost" type="button">Rename</button>
+              <button id="playlist-delete-btn" class="btn btn--danger" type="button">Delete</button>
+            </div>
+
+            <div id="playlist-tracks-empty" class="empty">
+              <div class="empty__title">No playlist selected</div>
+              <div class="empty__hint">Pick a playlist on the left to view tracks.</div>
+            </div>
+            <div id="playlist-tracks" class="list" role="list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="player">
+      <div class="player__left">
+        <div class="thumb thumb--player" id="player-thumb" aria-hidden="true"></div>
+        <div class="player__meta">
+          <div id="player-title" class="player__title">Nothing playing</div>
+          <div id="player-subtitle" class="player__subtitle">Upload tracks to start</div>
+        </div>
+      </div>
+
+      <div class="player__center">
+        <div class="player__controls">
+          <button id="shuffle-btn" class="icon-btn" type="button" title="Shuffle">🔀</button>
+          <button id="prev-btn" class="icon-btn" type="button" title="Previous">⏮</button>
+          <button id="playpause-btn" class="icon-btn icon-btn--primary" type="button" title="Play/Pause">▶</button>
+          <button id="next-btn" class="icon-btn" type="button" title="Next">⏭</button>
+        </div>
+        <div class="player__seek">
+          <span id="time-current" class="player__time">0:00</span>
+          <input id="seek" class="range" type="range" min="0" max="1000" value="0" />
+          <span id="time-total" class="player__time">0:00</span>
+        </div>
+      </div>
+
+      <div class="player__right">
+        <div class="player__vol">
+          <span class="player__time" aria-hidden="true">🔊</span>
+          <input id="volume" class="range range--vol" type="range" min="0" max="100" value="90" />
+        </div>
+        <audio id="audio" preload="metadata"></audio>
+      </div>
+    </footer>
+
+    <dialog id="modal" class="modal">
+      <form method="dialog" class="modal__card">
+        <div class="modal__header">
+          <div id="modal-title" class="modal__title">Modal</div>
+          <button class="icon-btn" value="cancel" aria-label="Close">✕</button>
+        </div>
+        <div id="modal-body" class="modal__body"></div>
+        <div class="modal__footer">
+          <button class="btn btn--ghost" value="cancel">Cancel</button>
+          <button id="modal-ok" class="btn btn--primary" value="default">OK</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
+
+
